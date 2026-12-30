@@ -2,32 +2,41 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
+const cookieParser = require("cookie-parser");
 const pool = require("./src/config/db");
-const { Result } = require("pg");
+const authRoutes = require("./src/routes/authRoutes");
 
 const app = express();
 
+// CORS configuration
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "http://localhost:3000",
+    credentials: true,
   }),
 );
 
+// Middleware
 app.use(express.json());
+app.use(cookieParser());
+app.use("/api/auth", authRoutes);
 
+// Welcome route
 app.get("/", (req, res) => {
   res.json({
     message: "Welcome to Samachar-360 API",
   });
 });
 
+// Database health check
 app.get("/api/health", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW()");
-    res.json({
+
+    res.status(200).json({
       success: true,
-      message: "Backend and PostgresSQL are connected",
-      datebaseTime: result.rows,
+      message: "Backend and PostgreSQL are connected!",
+      databaseTime: result.rows[0].now,
     });
   } catch (error) {
     console.error("Database Error:", error.message);
@@ -41,6 +50,6 @@ app.get("/api/health", async (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT,() => {
+app.listen(PORT, () => {
   console.log(`Samachar-360 is running on port ${PORT}`);
 });
