@@ -4,6 +4,7 @@ const {
   register,
   login,
   getMe,
+  logout,
 } = require('../controllers/authController')
 const {
   protect,
@@ -16,7 +17,7 @@ router.post('/register', register)
 
 // Login an existing user
 router.post('/login', login)
-
+router.post('/logout', logout)
 router.get('/me',protect,getMe)
 
 module.exports = router

@@ -5,6 +5,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const pool = require("./src/config/db");
 const authRoutes = require("./src/routes/authRoutes");
+const categoryRoutes = require("./src/routes/categoryRoutes")
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/auth", authRoutes);
+app.use("/api/categories", categoryRoutes)
 
 // Welcome route
 app.get("/", (req, res) => {
